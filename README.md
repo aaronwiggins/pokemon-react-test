@@ -1,13 +1,15 @@
 # Pokemon Search App
 
-A React TypeScript application for searching Pokemon using the PokeAPI.
+A Next.js TypeScript application for searching Pokemon using the PokeAPI.
 
 ## Features
 
-- Search for Pokemon by name
-- Display Pokemon information including stats, abilities, and types
-- Beautiful, modern UI with responsive design
-- Mock data support for local testing
+- 🔍 Search for Pokemon by name
+- 📱 Beautiful, modern UI with responsive design
+- 🚀 Server-side rendering with Next.js
+- 🎯 Dynamic routing for individual Pokemon pages (e.g., `/pokemon/ditto`)
+- 🔗 Shareable URLs for each Pokemon
+- 📦 Mock data support for local testing
 
 ## Getting Started
 
@@ -23,7 +25,7 @@ npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ### Building
 
@@ -31,17 +33,17 @@ The app will be available at `http://localhost:5173`
 npm run build
 ```
 
-### Preview Production Build
+### Production
 
 ```bash
-npm run preview
+npm start
 ```
 
 ## Configuration
 
 ### Switching Between Mock and Real API
 
-Edit `src/services/pokemonApi.ts` and change the `USE_MOCK_DATA` constant:
+Edit `services/pokemonApi.ts` and change the `USE_MOCK_DATA` constant:
 
 - `true` - Uses local mock data files
 - `false` - Uses the real PokeAPI
@@ -49,33 +51,53 @@ Edit `src/services/pokemonApi.ts` and change the `USE_MOCK_DATA` constant:
 ## Mock Data
 
 The app includes mock data files for testing:
-- `src/mockData/pokemonList.json` - List of Pokemon
-- `src/mockData/ditto.json` - Ditto Pokemon data
+- `mockData/pokemonList.json` - List of Pokemon
+- `mockData/ditto.json` - Ditto Pokemon data
 
 When using mock data, only "ditto" is available for testing.
+
+## Routes
+
+- `/` - Home page with search functionality
+- `/pokemon/[name]` - Individual Pokemon detail page (e.g., `/pokemon/ditto`)
 
 ## Project Structure
 
 ```
-src/
-  components/
-    PokemonSearch.tsx    # Main search component
-    PokemonSearch.css    # Component styles
-  services/
-    pokemonApi.ts        # API service with mock/real switching
-  types/
-    pokemon.ts           # TypeScript type definitions
-  mockData/
-    pokemonList.json     # Mock Pokemon list
-    ditto.json          # Mock Ditto data
-  App.tsx               # Main app component
-  App.css               # App styles
-  main.tsx              # Entry point
+app/
+  pokemon/
+    [name]/
+      page.tsx          # Dynamic Pokemon detail page
+  layout.tsx            # Root layout
+  page.tsx              # Home page
+  globals.css           # Global styles
+  not-found.tsx         # 404 page
+components/
+  PokemonSearch.tsx     # Search component (client-side)
+  PokemonSearch.css
+  PokemonCard.tsx       # Pokemon display component
+  PokemonCard.css
+services/
+  pokemonApi.ts         # API service with mock/real switching
+types/
+  pokemon.ts            # TypeScript type definitions
+mockData/
+  pokemonList.json      # Mock Pokemon list
+  ditto.json            # Mock Ditto data
 ```
 
 ## Technologies
 
-- React 18
-- TypeScript
-- Vite
-- CSS3
+- **Next.js 14** - React framework with App Router
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **CSS3** - Styling
+
+## Next.js Features Used
+
+- **App Router** - Modern file-based routing
+- **Dynamic Routes** - `[name]` for Pokemon pages
+- **Server Components** - Server-side rendering for Pokemon pages
+- **Client Components** - Interactive search form
+- **Metadata** - SEO-friendly meta tags
+- **404 Handling** - Custom not-found page
