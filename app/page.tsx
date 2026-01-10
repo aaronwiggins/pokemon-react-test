@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { PokemonSearch } from '@/components/PokemonSearch';
+import { PokemonSearchAdvanced } from '@/components/PokemonSearchAdvanced';
 
 export default function Home() {
   return (
@@ -9,7 +8,7 @@ export default function Home() {
         <p>Search for any Pokemon using the PokeAPI</p>
       </header>
       <main>
-        <PokemonSearch />
+        <PokemonSearchAdvanced />
       </main>
     </div>
   );

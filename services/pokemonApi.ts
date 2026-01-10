@@ -1,11 +1,30 @@
 import type { Pokemon, PokemonListResponse } from '@/types/pokemon';
 import pokemonListMock from '@/mockData/pokemonList.json';
-import dittoMock from '@/mockData/ditto.json';
+import { getPokemonByName, getAllPokemonNames } from '@/lib/pokemonLoader';
 
 // Set to true to use mock data, false to use real API
 const USE_MOCK_DATA = true;
 
 const API_BASE_URL = 'https://pokeapi.co/api/v2';
+
+/**
+ * Dynamically loads mock data for a Pokemon by name
+ * Automatically loads from all JSON files in mockData directory
+ */
+async function loadMockPokemon(name: string): Promise<Pokemon> {
+  const pokemon = await getPokemonByName(name);
+  
+  if (pokemon) {
+    return pokemon;
+  }
+  
+  // If not found, list available Pokemon for better error message
+  const availablePokemon = await getAllPokemonNames();
+  const availableList = availablePokemon.join(', ');
+  throw new Error(
+    `Pokemon "${name}" not found in mock data. Available Pokemon: ${availableList}`
+  );
+}
 
 /**
  * Fetch Pokemon data by name
@@ -15,14 +34,7 @@ export async function fetchPokemon(name: string): Promise<Pokemon> {
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 300));
     
-    // For now, only return ditto mock data
-    // In a real scenario, you'd have multiple mock files
-    if (name.toLowerCase() === 'ditto') {
-      return dittoMock as Pokemon;
-    }
-    
-    // Return a generic error for other Pokemon when using mocks
-    throw new Error(`Pokemon "${name}" not found in mock data. Try "ditto"`);
+    return loadMockPokemon(name);
   }
   
   const response = await fetch(`${API_BASE_URL}/pokemon/${name.toLowerCase()}`, {

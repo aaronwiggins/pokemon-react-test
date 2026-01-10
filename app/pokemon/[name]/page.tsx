@@ -23,6 +23,25 @@ export default async function PokemonPage({ params }: PageProps) {
       </div>
     );
   } catch (error) {
+    // Check if it's a mock data error with helpful message
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    
+    // If it's a mock data error, show the helpful message
+    if (errorMessage.includes('not found in mock data')) {
+      return (
+        <div className="pokemon-page">
+          <Link href="/" className="back-link">
+            ← Back to Search
+          </Link>
+          <div className="error-message">
+            <h2>Pokemon Not Found in Mock Data</h2>
+            <p>{errorMessage}</p>
+          </div>
+        </div>
+      );
+    }
+    
+    // Otherwise, show generic 404
     notFound();
   }
 }

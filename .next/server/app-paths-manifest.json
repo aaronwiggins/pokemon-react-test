@@ -1,4 +1,6 @@
 {
+  "/api/pokemon/search/route": "app/api/pokemon/search/route.js",
   "/page": "app/page.js",
-  "/pokemon/[name]/page": "app/pokemon/[name]/page.js"
+  "/pokemon/[name]/page": "app/pokemon/[name]/page.js",
+  "/_not-found/page": "app/_not-found/page.js"
 }

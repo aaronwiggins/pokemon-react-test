@@ -14,15 +14,21 @@ export function PokemonCard({ pokemon }: PokemonCardProps) {
         <span className="pokemon-id">#{pokemon.id}</span>
       </div>
 
-      {pokemon.sprites.front_default && (
-        <div className="pokemon-image">
-          <img 
-            src={pokemon.sprites.front_default} 
-            alt={pokemon.name}
-            className="sprite"
-          />
-        </div>
-      )}
+      {(() => {
+        // Prefer showdown gif, fallback to regular front_default
+        const imageUrl = pokemon.sprites.other?.showdown?.front_default 
+          || pokemon.sprites.front_default;
+        
+        return imageUrl ? (
+          <div className="pokemon-image">
+            <img 
+              src={imageUrl} 
+              alt={pokemon.name}
+              className="sprite"
+            />
+          </div>
+        ) : null;
+      })()}
 
       <div className="pokemon-info">
         <div className="info-section">

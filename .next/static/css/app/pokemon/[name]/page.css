@@ -212,3 +212,24 @@
   background-color: rgba(255, 255, 255, 0.3);
 }
 
+.error-message {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+}
+
+.error-message h2 {
+  margin: 0 0 1rem 0;
+  color: #c33;
+  font-size: 1.5rem;
+}
+
+.error-message p {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
